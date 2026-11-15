@@ -1,0 +1,74 @@
+﻿@model List<KayesAhmed_Lab2.Models.Invoice>
+
+@{
+    ViewData["Title"] = "Billing";
+}
+
+<div class="container mt-4">
+
+    <h1 class="text-primary">Billing & Invoices</h1>
+
+    <p class="text-muted">
+        View QuTech customer invoices and payment statuses.
+    </p>
+
+    <hr />
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-dark text-white">
+            Invoice Records
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Invoice Number</th>
+                            <th>Subscription ID</th>
+                            <th>Amount</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var invoice in Model)
+                        {
+                            <tr>
+                                <td>@invoice.InvoiceNumber</td>
+                                <td>@invoice.SubscriptionId</td>
+                                <td>@invoice.Amount.ToString("C")</td>
+                                <td>@invoice.IssueDate.ToString("dd MMM yyyy")</td>
+                                <td>@invoice.DueDate.ToString("dd MMM yyyy")</td>
+
+                                <td>
+                                    @if (invoice.PaymentStatus == "Paid")
+                                    {
+                                        <span class="badge bg-success">Paid</span>
+                                    }
+                                    else if (invoice.PaymentStatus == "Pending")
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">
+                                            @invoice.PaymentStatus
+                                        </span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

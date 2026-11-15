@@ -1,0 +1,48 @@
+﻿@model List<KayesAhmed_Lab2.Models.SubscriptionPlan>
+
+@{
+    ViewData["Title"] = "Subscription Plans";
+}
+
+<div class="container mt-4">
+
+    <h1 class="text-primary">QuTech Subscription Plans</h1>
+
+    <p class="text-muted">
+        Explore our SaaS subscription plans.
+    </p>
+
+    <hr />
+
+    <div class="row mt-4">
+
+        @foreach (var plan in Model)
+        {
+            <div class="col-md-3 mb-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-header bg-primary text-white text-center">
+                        <h4>@plan.PlanName</h4>
+                    </div>
+
+                    <div class="card-body text-center">
+
+                        <h2 class="text-success">
+                            $@plan.PricePerUser
+                        </h2>
+
+                        <p class="text-muted">Per user / month</p>
+
+                        <p>@plan.Description</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h1 class="text-primary">QuTech Admin Dashboard</h1>
+
+    <p class="text-muted">
+        Welcome to the QuTech SaaS Management Platform.
+    </p>
+
+    <hr />
+
+    <div class="row mt-4">
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-primary">
+                <div class="card-body text-center">
+                    <h5>Total Customers</h5>
+                    <h2 class="text-primary">@ViewBag.TotalCustomers</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-success">
+                <div class="card-body text-center">
+                    <h5>Active Subscriptions</h5>
+                    <h2 class="text-success">@ViewBag.ActiveSubscriptions</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-warning">
+                <div class="card-body text-center">
+                    <h5>Monthly Revenue</h5>
+                    <h2 class="text-warning">
+                        $@ViewBag.MonthlyRevenue
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm border-danger">
+                <div class="card-body text-center">
+                    <h5>Pending Invoices</h5>
+                    <h2 class="text-danger">@ViewBag.PendingInvoices</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card mt-4 shadow-sm">
+        <div class="card-header bg-dark text-white">
+            Recent Activity
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Business</th>
+                        <th>Plan</th>
+                        <th>Users</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>ABC Technologies</td>
+                        <td>Premium</td>
+                        <td>15</td>
+                        <td>
+                            <span class="badge bg-success">Active</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>XYZ Company</td>
+                        <td>Standard</td>
+                        <td>8</td>
+                        <td>
+                            <span class="badge bg-success">Active</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Tech Solutions</td>
+                        <td>Enterprise</td>
+                        <td>30</td>
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
