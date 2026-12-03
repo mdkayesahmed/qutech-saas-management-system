@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using KayesAhmed_Lab2.Models;
+﻿using KayesAhmed_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 
 namespace KayesAhmed_Lab2.Controllers
 {
+    [Authorize(Roles = "Administrator")]
     public class BillingController : Controller
     {
         public IActionResult Index()

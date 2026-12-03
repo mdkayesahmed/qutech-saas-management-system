@@ -1,4 +1,4 @@
-﻿@model List<KayesAhmed_Lab2.Models.SubscriptionPlan>
+﻿@model IEnumerable<KayesAhmed_Lab2.Models.SubscriptionPlan>
 
 @{
     ViewData["Title"] = "Subscription Plans";
@@ -6,35 +6,73 @@
 
 <div class="container mt-4">
 
-    <h1 class="text-primary">QuTech Subscription Plans</h1>
+    <h2 class="text-primary">Subscription Plan Management</h2>
 
     <p class="text-muted">
-        Explore our SaaS subscription plans.
+        Create and manage QuTech SaaS subscription plans.
     </p>
 
-    <hr />
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
 
-    <div class="row mt-4">
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <a asp-action="Create" class="btn btn-primary mb-4">
+        + Add New Plan
+    </a>
+
+    <div class="row">
 
         @foreach (var plan in Model)
         {
-            <div class="col-md-3 mb-4">
+            <div class="col-md-4 mb-4">
 
                 <div class="card shadow-sm h-100">
 
-                    <div class="card-header bg-primary text-white text-center">
+                    <div class="card-header bg-primary text-white">
                         <h4>@plan.PlanName</h4>
                     </div>
 
-                    <div class="card-body text-center">
+                    <div class="card-body">
 
-                        <h2 class="text-success">
-                            $@plan.PricePerUser
-                        </h2>
+                        <h3 class="text-success">
+                            @plan.PricePerUser.ToString("C")
+                        </h3>
 
-                        <p class="text-muted">Per user / month</p>
+                        <p>Per user / month</p>
 
                         <p>@plan.Description</p>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a asp-action="Details"
+                           asp-route-id="@plan.SubscriptionPlanId"
+                           class="btn btn-info btn-sm">
+                            Details
+                        </a>
+
+                        <a asp-action="Edit"
+                           asp-route-id="@plan.SubscriptionPlanId"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@plan.SubscriptionPlanId"
+                           class="btn btn-danger btn-sm">
+                            Delete
+                        </a>
 
                     </div>
 
@@ -44,5 +82,13 @@
         }
 
     </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No subscription plans available.
+            Create your first plan.
+        </div>
+    }
 
 </div>

@@ -1,0 +1,117 @@
+﻿@model KayesAhmed_Lab2.Models.SubscriptionModule
+
+@{
+    ViewData["Title"] = "Assign Module";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4 class="mb-0">
+                        Assign Module to Subscription
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-controller="SubscriptionModules"
+                          asp-action="Create"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="All"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- SUBSCRIPTION -->
+                        <div class="mb-3">
+
+                            <label asp-for="SubscriptionId"
+                                   class="form-label">
+                                Select Subscription
+                            </label>
+
+                            <select asp-for="SubscriptionId"
+                                    asp-items="ViewBag.Subscriptions"
+                                    class="form-select">
+
+                                <option value="">
+                                    -- Select Subscription --
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="SubscriptionId"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- MODULE -->
+                        <div class="mb-3">
+
+                            <label asp-for="ModuleId"
+                                   class="form-label">
+                                Select Module
+                            </label>
+
+                            <select asp-for="ModuleId"
+                                    asp-items="ViewBag.Modules"
+                                    class="form-select">
+
+                                <option value="">
+                                    -- Select Module --
+                                </option>
+
+                            </select>
+
+                            <span asp-validation-for="ModuleId"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-success">
+
+                                Assign Module
+
+                            </button>
+
+                            <a asp-controller="SubscriptionModules"
+                               asp-action="Index"
+                               class="btn btn-secondary">
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

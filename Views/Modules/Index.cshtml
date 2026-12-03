@@ -1,0 +1,92 @@
+﻿@model IEnumerable<KayesAhmed_Lab2.Models.Module>
+
+@{
+    ViewData["Title"] = "Module Management";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary">Software Module Management</h2>
+
+    <p class="text-muted">
+        Manage QuTech SaaS software modules.
+    </p>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        + Add New Module
+    </a>
+
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+
+            <table class="table table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Module Name</th>
+                        <th>Description</th>
+                        <th>Monthly Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var module in Model)
+                    {
+                        <tr>
+                            <td>@module.ModuleId</td>
+                            <td>@module.ModuleName</td>
+                            <td>@module.Description</td>
+                            <td>@module.MonthlyPrice.ToString("C")</td>
+
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@module.ModuleId"
+                                   class="btn btn-info btn-sm">
+                                    Details
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@module.ModuleId"
+                                   class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@module.ModuleId"
+                                   class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    No modules found.
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

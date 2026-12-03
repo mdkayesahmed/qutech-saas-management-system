@@ -1,0 +1,64 @@
+﻿@model KayesAhmed_Lab2.Models.SubscriptionPlan
+
+@{
+    ViewData["Title"] = "Create Plan";
+}
+
+<div class="container mt-4">
+
+    <h2>Create Subscription Plan</h2>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+
+            <form asp-action="Create" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="PlanName" class="form-label"></label>
+                    <input asp-for="PlanName" class="form-control" />
+                    <span asp-validation-for="PlanName"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="PricePerUser" class="form-label"></label>
+                    <input asp-for="PricePerUser"
+                           type="number"
+                           step="0.01"
+                           min="0.01"
+                           class="form-control" />
+                    <span asp-validation-for="PricePerUser"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="3"></textarea>
+                    <span asp-validation-for="Description"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Plan
+                </button>
+
+                <a asp-action="Index" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

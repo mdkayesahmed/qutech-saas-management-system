@@ -1,0 +1,59 @@
+﻿@model KayesAhmed_Lab2.Models.Customer
+
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<div class="container mt-4">
+
+    <h2 class="text-primary">Customer Details</h2>
+
+    <div class="card shadow-sm mt-3">
+
+        <div class="card-header bg-dark text-white">
+            Customer Information
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-3">Customer ID</dt>
+                <dd class="col-sm-9">@Model.CustomerId</dd>
+
+                <dt class="col-sm-3">First Name</dt>
+                <dd class="col-sm-9">@Model.FirstName</dd>
+
+                <dt class="col-sm-3">Last Name</dt>
+                <dd class="col-sm-9">@Model.LastName</dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Model.Email</dd>
+
+                <dt class="col-sm-3">Phone</dt>
+                <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+                <dt class="col-sm-3">Business</dt>
+                <dd class="col-sm-9">@Model.BusinessName</dd>
+
+                <dt class="col-sm-3">Registration Date</dt>
+                <dd class="col-sm-9">
+                    @Model.RegistrationDate.ToString("dd MMM yyyy")
+                </dd>
+
+            </dl>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.CustomerId"
+               class="btn btn-warning">
+                Edit Customer
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back to Customers
+            </a>
+
+        </div>
+    </div>
+</div>

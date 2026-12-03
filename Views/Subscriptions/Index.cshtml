@@ -1,46 +1,58 @@
-﻿@model List<KayesAhmed_Lab2.Models.Subscription>
+﻿@model IEnumerable<KayesAhmed_Lab2.Models.Subscription>
 
 @{
-    ViewData["Title"] = "Subscriptions";
+    ViewData["Title"] = "Subscription Management";
 }
 
 <div class="container mt-4">
 
-    <h1 class="text-primary">Subscription Management</h1>
+    <h2 class="text-primary">Subscription Management</h2>
 
     <p class="text-muted">
-        Monitor QuTech customer subscriptions and monthly costs.
+        Manage QuTech customer subscriptions.
     </p>
 
-    <hr />
-
-    <div class="card shadow-sm mt-4">
-
-        <div class="card-header bg-dark text-white">
-            Customer Subscriptions
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
         </div>
+    }
 
-        <div class="card-body">
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        + Add Subscription
+    </a>
+
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
 
             <table class="table table-striped table-hover">
 
-                <thead class="table-primary">
+                <thead class="table-dark">
                     <tr>
                         <th>ID</th>
                         <th>Business</th>
+                        <th>Customer</th>
                         <th>Plan</th>
                         <th>Users</th>
                         <th>Monthly Cost</th>
-                        <th>Start Date</th>
                         <th>Status</th>
+                        <th>Start Date</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
                     @foreach (var subscription in Model)
                     {
-                        var monthlyCost =
+                        decimal monthlyCost =
                             subscription.NumberOfUsers *
                             (subscription.SubscriptionPlan?.PricePerUser ?? 0);
 
@@ -50,13 +62,34 @@
                             <td>@subscription.BusinessName</td>
 
                             <td>
+                                @subscription.Customer?.BusinessName
+                            </td>
+
+                            <td>
                                 @subscription.SubscriptionPlan?.PlanName
                             </td>
 
                             <td>@subscription.NumberOfUsers</td>
 
+                            <td>@monthlyCost.ToString("C")</td>
+
                             <td>
-                                @monthlyCost.ToString("C")
+                                @if (subscription.Status == "Active")
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else if (subscription.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @subscription.Status
+                                    </span>
+                                }
                             </td>
 
                             <td>
@@ -64,25 +97,38 @@
                             </td>
 
                             <td>
-                                @if (subscription.Status == "Active")
-                                {
-                                    <span class="badge bg-success">Active</span>
-                                }
-                                else
-                                {
-                                    <span class="badge bg-warning text-dark">
-                                        @subscription.Status
-                                    </span>
-                                }
+                                <a asp-action="Details"
+                                   asp-route-id="@subscription.SubscriptionId"
+                                   class="btn btn-info btn-sm">
+                                    Details
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@subscription.SubscriptionId"
+                                   class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@subscription.SubscriptionId"
+                                   class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
                             </td>
                         </tr>
                     }
-
                 </tbody>
 
             </table>
 
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info">
+                    No subscriptions found.
+                    Create your first subscription.
+                </div>
+            }
+
         </div>
     </div>
-
 </div>

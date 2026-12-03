@@ -5,23 +5,28 @@ namespace KayesAhmed_Lab2.Models
 {
     public class SubscriptionPlan
     {
-        // Unique ID for each subscription plan
+        [Key]
         public int SubscriptionPlanId { get; set; }
 
-        // Name of the plan
         [Required(ErrorMessage = "Plan name is required.")]
-        [StringLength(50, ErrorMessage = "Plan name cannot exceed 50 characters.")]
+        [StringLength(50, MinimumLength = 3,
+            ErrorMessage = "Plan name must contain 3 to 50 characters.")]
+        [Display(Name = "Plan Name")]
         public string PlanName { get; set; } = string.Empty;
 
-        // Monthly price per user
-        [Range(0.01, 10000, ErrorMessage = "Price must be greater than zero.")]
+        [Required(ErrorMessage = "Plan price is required.")]
+        [Range(typeof(decimal), "0.01", "10000",
+            ErrorMessage = "Price must be between $0.01 and $10,000.")]
+        [Display(Name = "Monthly Price Per User")]
+        [DataType(DataType.Currency)]
         public decimal PricePerUser { get; set; }
 
-        // Description of the plan
-        [StringLength(200, ErrorMessage = "Description cannot exceed 200 characters.")]
+        [StringLength(200,
+            ErrorMessage = "Description cannot exceed 200 characters.")]
+        [Display(Name = "Description")]
         public string? Description { get; set; }
 
-        // One plan can be used by many subscriptions
+        // One plan can be used by multiple subscriptions.
         public List<Subscription> Subscriptions { get; set; }
             = new List<Subscription>();
     }

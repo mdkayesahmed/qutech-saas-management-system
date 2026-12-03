@@ -1,0 +1,51 @@
+﻿@model KayesAhmed_Lab2.Models.SubscriptionPlan
+
+@{
+    ViewData["Title"] = "Plan Details";
+}
+
+<div class="container mt-4">
+
+    <h2>Subscription Plan Details</h2>
+
+    <div class="card shadow-sm mt-3">
+
+        <div class="card-header bg-primary text-white">
+            @Model.PlanName
+        </div>
+
+        <div class="card-body">
+
+            <dl class="row">
+
+                <dt class="col-sm-4">Plan ID</dt>
+                <dd class="col-sm-8">@Model.SubscriptionPlanId</dd>
+
+                <dt class="col-sm-4">Plan Name</dt>
+                <dd class="col-sm-8">@Model.PlanName</dd>
+
+                <dt class="col-sm-4">Monthly Price Per User</dt>
+                <dd class="col-sm-8">
+                    @Model.PricePerUser.ToString("C")
+                </dd>
+
+                <dt class="col-sm-4">Description</dt>
+                <dd class="col-sm-8">@Model.Description</dd>
+
+            </dl>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.SubscriptionPlanId"
+               class="btn btn-warning">
+                Edit
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+</div>
